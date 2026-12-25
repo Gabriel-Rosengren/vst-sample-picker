@@ -7,6 +7,10 @@ FetchContent_Declare(Catch2
 )
 FetchContent_MakeAvailable(Catch2)
 
+# The VST3 SDK defines _UNICODE for everything on Windows, which makes Catch2
+# provide wmain(). The linker looks for main(), so ask Catch2 for that instead.
+target_compile_definitions(Catch2WithMain PRIVATE DO_NOT_USE_WMAIN)
+
 add_executable(vsp_core_tests
     audio_buffer_tests.cpp
 )
